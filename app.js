@@ -6,7 +6,44 @@ if (!KEY.startsWith("sb_publishable_")) throw new Error("請使用 Supabase Publ
 const db=createClient(URL,KEY); let rates=[], classes=[]; let profile, records=[], bookings=[], people=[], page='home';
 const names={home:"首頁",classes:'班級基本資料',plans:'課程／期別管理',bios:'教練介紹',courses:'課程',venues:'場地',prices:'價格',coupons:'優惠券管理',myCoupons:'我的優惠券',announcements:'公告',images:'圖片',finance:'收支',salary:'薪資',settings:'系統設定',profiles:'學員／教練',bookings:'報名審核',reports:'報表',attendance:'電子打卡／出勤',requests:'補登／請假',payroll:'薪資月結',credits:'剩餘堂數'};
 const fields={courses:['name','venue','start','price','capacity','coach','minutes'],venues:['name','address'],prices:['name','price'],coupons:['name','code','percent','from','until','scope','minSessions','limit','stack'],announcements:['name','content'],images:['name','url'],finance:['name','type','amount','date'],salary:['name','hours','rate','month'],settings:['name','coachDays','makeupMonths','makeupMax','unlimitedLeave','approval','terms','reviewDay','payDay','noticeHours']};
-const labels={level:'程度',name:'名稱',venue:'場地',start:'上課時間'',price:'價格',capacity:'名額',coach:'授課教練',minutes:'分鐘',rate:'鐘點費',address:'地址',discount:'舊折抵金額',code:'優惠碼',percent:'折扣百分比（85 = 85折）',from:'開始日期',until:'截止日期',scope:'適用課程（空白＝全部）',minSessions:'最低堂數',limit:'使用上限（0＝不限）',stack:'允許疊加',content:'內容',url:'HTTPS 圖片網址',type:'收入／支出',amount:'金額',date:'日期',hours:'時數',month:'月份',coachDays:'教練提前請假天數',makeupMonths:'補課月數',makeupMax:'補課上限',unlimitedLeave:'不限請假',approval:'補課審核',terms:'同意須知',reviewDay:'核對日',payDay:'匯款日',noticeHours:'提醒小時'};
+
+const labels = {
+    level: '程度',
+    name: '名稱',
+    venue: '場地',
+    start: '上課時間',
+    price: '價格',
+    capacity: '名額',
+    coach: '授課教練',
+    minutes: '分鐘',
+    rate: '鐘點費',
+    address: '地址',
+    discount: '舊折抵金額',
+    code: '優惠碼',
+    percent: '折扣百分比（85 = 85折）',
+    from: '開始日期',
+    until: '截止日期',
+    scope: '適用課程',
+    minSessions: '最低堂數',
+    limit: '使用上限（0＝不限）',
+    stack: '允許疊加',
+    content: '內容',
+    url: '圖片網址',
+    type: '收入／支出',
+    amount: '金額',
+    date: '日期',
+    hours: '時數',
+    month: '月份',
+    coachDays: '教練提前請假天數',
+    makeupMonths: '補課月數',
+    makeupMax: '補課上限',
+    unlimitedLeave: '不限請假',
+    approval: '補課審核',
+    terms: '同意上課須知',
+    reviewDay: '核對日',
+    payDay: '匯款日',
+    noticeHours: '課前通知小時'
+};
 const numeric=new Set(['percent','minSessions','limit','price','capacity','minutes','rate','discount','amount','hours','coachDays','makeupMonths','makeupMax','reviewDay','payDay','noticeHours']); const bool=new Set(['stack','unlimitedLeave','approval','terms']);
 function el(tag,text,parent=main){let x=document.createElement(tag);x.textContent=text;parent.append(x);return x}function button(text,fn,parent=main){let b=el('button',text,parent);b.type='button';b.onclick=()=>run(fn);return b}function check(r){if(r.error)throw r.error;return r.data}async function run(fn){try{await fn();status.textContent='操作完成'}catch(e){status.textContent=e.message||String(e)}}
 function theme(){document.body.classList.toggle('light',localStorage.getItem('yuseTheme')==='light')}theme();$('#theme').onclick=()=>{localStorage.setItem('yuseTheme',document.body.classList.contains('light')?'dark':'light');theme()};
