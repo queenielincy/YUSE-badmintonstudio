@@ -1,0 +1,21 @@
+*{box-sizing:border-box}body{--bg:#121212;--panel:#24211d;--fg:#f4ead7;--gold:#c5a059;--border:#51432d;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,sans-serif;margin:auto;max-width:850px;padding:20px}body.light{--bg:#faf7ef;--panel:#fff;--fg:#40331f;--gold:#89672d;--border:#ded0b6}header{display:flex;justify-content:space-between;align-items:center;gap:12px}h1{letter-spacing:2px;margin:0;color:var(--gold);font-size:28px}h2{font-size:20px}aside,footer{font-size:13px;margin:16px 0;opacity:.85}article{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:16px;margin:12px 0}button,select,input{font:inherit;padding:10px;border:1px solid var(--border);border-radius:9px;background:var(--panel);color:var(--fg);max-width:100%}button{cursor:pointer;min-height:44px}button.active,button.primary{background:#c5a059;color:#171717;border-color:#c5a059}button:disabled{opacity:.45}nav{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0}label{display:block;margin:8px 0}input:not([type=checkbox]),select{width:100%;margin:5px 0}#message{color:var(--gold)}.metric{font-size:26px;color:var(--gold)}.row{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.cal button{padding:5px}small{opacity:.8}footer{border-top:1px solid var(--border);padding-top:12px}
+section,form{border:1px solid #a98b55;border-radius:12px;padding:14px;margin:12px 0}input,select{max-width:100%;margin:6px 0}label{display:block}nav{flex-wrap:wrap}img{border-radius:8px}body.light{background:#faf7ef;color:#382b19}
+
+button.danger{border:1px solid #c65a5a;color:#c65a5a;background:transparent} select{max-width:100%}
+
+body{max-width:1200px;padding:clamp(12px,3vw,32px)}.menu-grid,.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.menu-card{min-height:85px;border:1px solid var(--gold);color:var(--gold);font-weight:600;border-radius:14px}.metrics article{margin:0}.metrics h2{color:var(--gold);margin:4px 0}summary{cursor:pointer;color:var(--gold);padding:10px 0}section button{margin:4px}header{border-bottom:1px solid var(--border);padding-bottom:12px}@media(min-width:850px){.menu-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.metrics{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+button.danger-order{border:1px solid #b85b5b;color:#b85b5b;background:transparent;}
+
+/* Coupon checkout and management — preserves existing theme variables. */
+.coupon-checkout{border-top:1px solid var(--border);padding:16px 0 4px;margin-top:16px}
+.coupon-totals{background:var(--panel);border-radius:12px;padding:10px 14px;margin:12px 0}
+.coupon-totals:empty{display:none}.coupon-totals p{margin:3px 0}.coupon-totals h3{color:var(--gold);margin:8px 0}
+.coupon-editor label{margin:8px 0}.coupon-check{display:flex;align-items:center;gap:8px}.coupon-check[hidden]{display:none}.coupon-check input[type=checkbox]{width:auto;flex:none}
+.coupon-students{max-height:260px;overflow:auto;padding:8px;border:1px solid var(--border);border-radius:8px}
+.coupon-checkout select,.coupon-checkout input:not([type=checkbox]),.coupon-editor select,.coupon-editor input:not([type=checkbox]){width:100%;max-width:100%}
+button:disabled{opacity:.5;cursor:not-allowed}
+
+.private-editor fieldset{border:1px solid var(--border);border-radius:10px;min-width:0;margin:14px 0;padding:12px}
+.private-editor legend{color:var(--gold);padding:0 6px}.private-editor label{margin:8px 0}
+.private-editor input:not([type=checkbox]),.private-editor select{width:100%;max-width:100%}

@@ -1,0 +1,96 @@
+
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport"
+          content="width=device-width,initial-scale=1">
+    <title>羽序 YUSÉ V6.3.6.1</title>
+    <link rel="stylesheet" href="style.css?v=6361">
+</head>
+
+<body>
+    <header>
+        <div>
+            <h1>羽序 YUSÉ</h1>
+            <small>以羽為始・循序而進</small>
+        </div>
+        <button id="theme" type="button">
+            切換主題
+        </button>
+    </header>
+
+    <aside id="status" role="status">
+        正在初始化系統...
+    </aside>
+
+    <section id="auth">
+        <form id="login">
+            <label>
+                Email
+                <input name="email"
+                       type="email" required>
+            </label>
+
+            <label>
+                密碼
+                <input name="password"
+                       type="password" required>
+            </label>
+
+            <button type="submit" disabled>
+                登入
+            </button>
+        </form>
+    </section>
+
+    <nav id="nav"></nav>
+    <main id="main"></main>
+
+    <script>
+        const themeButton =
+            document.getElementById('theme');
+
+        themeButton.onclick = function () {
+            document.body.classList.toggle('light');
+
+            try {
+                localStorage.setItem(
+                    'yuseTheme',
+                    document.body.classList.contains('light')
+                        ? 'light' : 'dark'
+                );
+            } catch (error) {
+                console.warn(error);
+            }
+        };
+
+        document.getElementById('login')
+            .addEventListener('submit', function (e) {
+                e.preventDefault();
+            });
+    </script>
+
+    <script type="module">
+        const message =
+            document.getElementById('status');
+
+        try {
+            await import('./app.js?v=6361');
+
+            document.querySelector(
+                '#login button'
+            ).disabled = false;
+
+            message.textContent =
+                '系統載入成功，請登入';
+
+        } catch (error) {
+            message.textContent =
+                '系統載入失敗：' + error.message;
+
+            console.error(error);
+        }
+    </script>
+</body>
+</html>
