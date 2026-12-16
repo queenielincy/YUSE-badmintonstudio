@@ -277,3 +277,11 @@ async function myCouponsDraw(){
  el('h3','我的兌換紀錄',root);if(!usage.length)el('p','尚無使用紀錄',root);
  for(const r of usage){const b=el('section','',root);el('p',r.coupon_snapshot.name+'｜折抵 '+money(r.discount),b);el('small',fmt(r.created_at)+'｜'+(r.returned_at?'已返還，能否再用依目前資格':'已使用'),b)}
 }
+const coach=el('select','',el('label','授課教練',f));
+name.onchange=()=>{
+    price.parentElement.firstChild.textContent =
+        name.value === '臨打團'
+        ? '單次臨打費'
+        : '單堂原價';
+
+    const c=classes.find(x=>x.name===name.value);
