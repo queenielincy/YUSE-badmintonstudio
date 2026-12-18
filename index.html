@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <meta name="viewport"
           content="width=device-width,initial-scale=1">
-    <title>羽序 YUSÉ V7.1.0</title>
+    <title>羽序 YUSÉ V7.1.1</title>
     <link rel="stylesheet" href="style.css?v=6363">
     <style>
       .yuse-payment-card,.yuse-payment-bank {margin:1rem 0;}
@@ -57,7 +57,7 @@
       @media(min-width:860px){.v7-grid{grid-template-columns:repeat(4,minmax(0,1fr));}}
       @media(max-width:380px){.v7-card{padding:12px;min-height:95px;}#nav button{font-size:.86rem;padding:7px;}}
 
-    /* V7.1.0 — shared visual system, overrides legacy inline styles. */
+    /* V7.1.1 — shared visual system, overrides legacy inline styles. */
 :root{color-scheme:dark}*{box-sizing:border-box}
 body{--bg:#101112;--panel:#1b1d20;--surface:#24262a;--fg:#f4efe6;--muted:#aaa69c;--gold:#dbc087;--gold-solid:#c9a96b;--border:#363534;--soft:#302c24;--danger:#ef9ca1;--ok:#9ad2b6;--shadow:0 10px 32px #0002;background:var(--bg)!important;color:var(--fg)!important;font:15px/1.6 -apple-system,BlinkMacSystemFont,"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;max-width:none!important;margin:0!important;padding:0!important;min-height:100dvh;overflow-x:hidden;}
 body.light{color-scheme:light;--bg:#f6f4ef;--panel:#fff;--surface:#f9f7f2;--fg:#25221e;--muted:#71695d;--gold:#78571e;--gold-solid:#c9a96b;--border:#e3ddd2;--soft:#f3ebdd;--danger:#a62532;--ok:#246c49;--shadow:0 10px 32px #4132130c;}
@@ -206,7 +206,7 @@ body main>h3{font-size:1.03rem;color:var(--fg);font-weight:690;margin:18px 0 10p
   </button>
   <div class="v710-top-actions"><span id="v710-account" hidden></span><button id="theme" type="button">白金主題</button><button id="v710-sync" type="button" hidden>同步</button><button id="v710-signout" type="button" hidden>登出</button></div>
  </div>
- <div class="v710-version">V7.1.0｜營運管理與品牌外觀</div>
+ <div class="v710-version">V7.1.1｜營運管理與品牌外觀</div>
 </header>
 <aside id="status" role="status" aria-live="polite">正在初始化系統...</aside>
 <section id="auth"><h2>登入羽序</h2>
@@ -272,7 +272,7 @@ const labels = {
 };
 const numeric=new Set(['percent','minSessions','limit','price','capacity','minutes','rate','discount','amount','hours','coachDays','makeupMonths','makeupMax','reviewDay','payDay','noticeHours']); const bool=new Set(['stack','unlimitedLeave','approval','terms']);
 function el(tag,text,parent=main){let x=document.createElement(tag);x.textContent=text;parent.append(x);return x}function button(text,fn,parent=main){let b=el('button',text,parent);b.type='button';b.onclick=()=>run(fn);return b}function check(r){if(r.error)throw r.error;return r.data}async function run(fn){try{if(typeof v710EditorError==='function')v710EditorError('');await fn();status.textContent='操作完成'}catch(e){status.textContent=e.message||String(e);if(typeof v710EditorError==='function')v710EditorError(e.message||String(e))}}
-/* V7.1.0: shared responsive shell, role navigation, searchable record lists, editors, brand artwork. */
+/* V7.1.1: shared responsive shell, role navigation, searchable record lists, editors, brand artwork. */
 const v710Bucket='yuse-brand-v710';
 let v710Brand={dark_path:null,light_path:null},v710BrandReady=false,v710Editor=null,v710Drawer=false;
 const v710RoleNav={
@@ -420,7 +420,7 @@ async function v710SaveLogo(theme,file){
 }
 async function v710BrandDraw(){
  const root=el('div','');await v710RefreshBrand();if(!root.isConnected)return;
- if(!v710BrandReady){el('p','品牌設定尚未初始化，請先完成 V7.1.0 SQL 升級。',root);return}
+ if(!v710BrandReady){el('p','品牌設定尚未初始化，請先完成 V7.1.0 品牌 SQL 升級。',root);return}
  el('p','橫幅是公開品牌圖片，請勿上傳學生個資、證件或付款資料。建議 1600 × 400 px，PNG、JPG 或 WebP，最多 5 MB。',root);
  const grid=el('div','',root);grid.className='v710-brand-grid';
  for(const [theme,title] of [['dark','黑金主題'],['light','白金主題']]){
@@ -787,7 +787,7 @@ async function v7MemberDraw(insurance=false){
 }
 async function v7TrialSettings(){
  const root=el('div','');const rows=check(await db.rpc('v700_trial_settings'));if(!root.isConnected)return;
- for(const c of classes.filter(c=>!privateCategory(c)&&!isDropin(c.name))){const r=rows.find(x=>x.class_id===c.id),box=el('section','',root);el('h3',c.name,box);const e=el('input','',el('label','開放單堂體驗課',box));e.type='checkbox';e.checked=r?.enabled||false;
+ for(const c of classes.filter(c=>!c.v711_archived_at&&!privateCategory(c)&&!isDropin(c.name))){const r=rows.find(x=>x.class_id===c.id),box=el('section','',root);el('h3',c.name,box);const e=el('input','',el('label','開放單堂體驗課',box));e.type='checkbox';e.checked=r?.enabled||false;
  const p=clockNumber(box,'體驗費用（NT$）',r?.price??c.single_price,0,1000000),q=clockNumber(box,'每堂體驗名額（留空不限，共用班級名額）',r?.max_per_course,1,10000);q.required=false;
  el('p','不限新舊生、不限次數；每次一堂，只開放下一週日期，不合併優惠。',box);
  button('儲存體驗課',async()=>{check(await db.rpc('v700_trial_save',{cid:c.id,enabled:e.checked,amount:clockInt(p),quota:q.value===''?null:clockInt(q)}));await load()},box)}
@@ -1027,23 +1027,21 @@ function endFromDuration(start,duration){
 function choice(parent,values,current=''){const s=el('select','',parent);el('option','請選擇',s).value='';for(const v of [...new Set([...values,...(current?[current]:[])])])el('option',v,s).value=v;s.value=current||'';return s}
 function setChoice(s,v){if(v==null)v='';if(s.tagName==='SELECT'&&v&&!Array.from(s.options).some(o=>o.value===String(v)))el('option',String(v),s).value=v;s.value=v}
 function privateCategory(c){return ['兒童個別班','成人個別班'].includes(c?.category)||!!c?.private_ratio}
-function classSelect(parent,current='',kind='all'){return choice(parent,classes.filter(c=>c.active&&(kind==='all'||(kind==='private'?privateCategory(c):!privateCategory(c)&&(kind!=='group-nodropin'||!isDropin(c.name))))).map(c=>c.name),current)}
+function classSelect(parent,current='',kind='all'){return choice(parent,classes.filter(c=>!c.v711_archived_at&&c.active&&(kind==='all'||(kind==='private'?privateCategory(c):!privateCategory(c)&&(kind!=='group-nodropin'||!isDropin(c.name))))).map(c=>c.name),current)}
 function venueSelect(parent,current=''){return choice(parent,records.filter(r=>r.kind==='venues'&&r.data.active!==false).map(r=>r.data.name),current)}
 function taipeiLocal(v){const d=new Date(v);if(!Number.isFinite(d.getTime()))return '';return new Date(d.getTime()+8*3600000).toISOString().slice(0,16)}
-function classesDraw(){const root=el('div',''),cards=[];function edit(c){const f=el('form','',v710OpenEditor(c?'編輯班級':'新增班級'));el('h3',c?'編輯班級':'新增班級',f);const controls={};function field(k,label,def,type='text'){const i=el('input','',el('label',label,f));i.type=type;i.value=c?.[k]??def;i.required=true;if(type==='number'){i.min='0';i.step='1'}controls[k]=i;return i}field('name','班級名稱','');controls.category=choice(el('label','班級分類',f),['兒童','成人','兒童個別班','成人個別班','幼兒','私人','臨打','其他'],c?.category||'兒童');controls.level=choice(el('label','程度',f),['初學','基礎','初中階','中階','進階','不限'],c?.level||'基礎');controls.venue=venueSelect(el('label','預設場地',f),c?.venue);const coach=el('select','',el('label','預設教練',f));el('option','請選擇',coach).value='';for(const p of people.filter(p=>p.role==='coach'))el('option',p.name||p.id,coach).value=p.id;setChoice(coach,c?.coach);controls.coach=coach;for(const [k,l,d] of [['capacity','名額',6],['sessions','每期堂數',4],['minutes','分鐘',120],['single_price','單堂費用',800],['term_price','一期費用',3200],['double_price','兩期費用',6400],['sort_order','排序',0]])field(k,l,d,'number');const ratio=choice(el('label','教學方式',f),['1對1','1對2','1對3'], '1對'+(c?.private_ratio||1));const billing=choice(el('label','收費方式',f),['整班收費','每人收費'],c?.billing_mode==='person'?'每人收費':'整班收費');function togglePrivate(){const priv=['兒童個別班','成人個別班'].includes(controls.category.value);for(const k of ['capacity','sessions','term_price','double_price']){controls[k].parentElement.hidden=priv||k!=='capacity';controls[k].required=!priv&&k==='capacity';}ratio.parentElement.hidden=!priv;billing.parentElement.hidden=!priv;controls.single_price.parentElement.firstChild.textContent=priv?'每堂費用（依收費方式）':'單堂費用';}controls.category.onchange=togglePrivate;togglePrivate();const active=el('input','',el('label','啟用',f));active.type='checkbox';active.checked=c?.active??true;const b=el('button','儲存班級',f);b.type='submit';f.onsubmit=e=>{e.preventDefault();run(async()=>{const data={active:active.checked};for(const [k,i] of Object.entries(controls))data[k]=i.type==='number'?Number(i.value):i.value.trim();data.coach=data.coach||null;const priv=['兒童個別班','成人個別班'].includes(data.category);data.private_ratio=priv?Number(ratio.value.slice(-1)):null;data.billing_mode=priv?(billing.value==='每人收費'?'person':'group'):null;if(!priv){data.sessions=4;data.term_price=data.single_price*4;data.double_price=data.single_price*8;}if(priv){data.capacity=data.billing_mode==='group'?1:data.private_ratio;data.sessions=1;data.term_price=c?.term_price??data.single_price;data.double_price=c?.double_price??data.single_price;}if(!data.name||!data.category||!data.level||!data.venue||!data.coach)throw Error('請填寫班級名稱並選擇場地與教練');check(await(c?db.from('v631_classes').update(data).eq('id',c.id):db.from('v631_classes').insert(data)));await load()})};button('取消',v710CloseEditor,f);if(c)addClassDeleteButton(c,f)}button('新增班級',()=>edit(),root).className='primary';el('p','班級管理：未被使用的班級可刪除；已有排課或歷史關聯的班級請使用停用。',root);for(const c of classes){const b=el('section','',root);v710Row(cards,b,{title:c.name,states:[c.active?'啟用':'停用',c.category]});el('h3',c.name,b);el('p',`${c.active?'啟用':'停用'}｜${c.category}｜${c.level}｜${c.private_ratio?'1對'+c.private_ratio+'｜'+(c.billing_mode==='person'?'每人收費':'整班收費'):c.sessions+'堂／期'}｜${c.venue||'待設定'}`,b);const actions=el('div','',b);actions.className='yuse-class-actions';button('編輯',()=>edit(c),actions);button(c.active?'停用':'啟用',async()=>{check(await db.from('v631_classes').update({active:!c.active}).eq('id',c.id));await load()},actions);addClassDeleteButton(c,actions)}v710List(root,cards)}
+function classesDraw(){const root=el('div',''),cards=[];function edit(c){const f=el('form','',v710OpenEditor(c?'編輯班級':'新增班級'));el('h3',c?'編輯班級':'新增班級',f);const controls={};function field(k,label,def,type='text'){const i=el('input','',el('label',label,f));i.type=type;i.value=c?.[k]??def;i.required=true;if(type==='number'){i.min='0';i.step='1'}controls[k]=i;return i}field('name','班級名稱','');controls.category=choice(el('label','班級分類',f),['兒童','成人','兒童個別班','成人個別班','幼兒','私人','臨打','其他'],c?.category||'兒童');controls.level=choice(el('label','程度',f),['初學','基礎','初中階','中階','進階','不限'],c?.level||'基礎');controls.venue=venueSelect(el('label','預設場地',f),c?.venue);const coach=el('select','',el('label','預設教練',f));el('option','請選擇',coach).value='';for(const p of people.filter(p=>p.role==='coach'))el('option',p.name||p.id,coach).value=p.id;setChoice(coach,c?.coach);controls.coach=coach;for(const [k,l,d] of [['capacity','名額',6],['sessions','每期堂數',4],['minutes','分鐘',120],['single_price','單堂費用',800],['term_price','一期費用',3200],['double_price','兩期費用',6400],['sort_order','排序',0]])field(k,l,d,'number');const ratio=choice(el('label','教學方式',f),['1對1','1對2','1對3'], '1對'+(c?.private_ratio||1));const billing=choice(el('label','收費方式',f),['整班收費','每人收費'],c?.billing_mode==='person'?'每人收費':'整班收費');function togglePrivate(){const priv=['兒童個別班','成人個別班'].includes(controls.category.value);for(const k of ['capacity','sessions','term_price','double_price']){controls[k].parentElement.hidden=priv||k!=='capacity';controls[k].required=!priv&&k==='capacity';}ratio.parentElement.hidden=!priv;billing.parentElement.hidden=!priv;controls.single_price.parentElement.firstChild.textContent=priv?'每堂費用（依收費方式）':'單堂費用';}controls.category.onchange=togglePrivate;togglePrivate();const active=el('input','',el('label','啟用',f));active.type='checkbox';active.checked=c?.active??true;const b=el('button','儲存班級',f);b.type='submit';f.onsubmit=e=>{e.preventDefault();run(async()=>{const data={active:active.checked};for(const [k,i] of Object.entries(controls))data[k]=i.type==='number'?Number(i.value):i.value.trim();data.coach=data.coach||null;const priv=['兒童個別班','成人個別班'].includes(data.category);data.private_ratio=priv?Number(ratio.value.slice(-1)):null;data.billing_mode=priv?(billing.value==='每人收費'?'person':'group'):null;if(!priv){data.sessions=4;data.term_price=data.single_price*4;data.double_price=data.single_price*8;}if(priv){data.capacity=data.billing_mode==='group'?1:data.private_ratio;data.sessions=1;data.term_price=c?.term_price??data.single_price;data.double_price=c?.double_price??data.single_price;}if(!data.name||!data.category||!data.level||!data.venue||!data.coach)throw Error('請填寫班級名稱並選擇場地與教練');check(await(c?db.from('v631_classes').update(data).eq('id',c.id):db.from('v631_classes').insert(data)));await load()})};button('取消',v710CloseEditor,f);if(c)addClassDeleteButton(c,f)}button('新增班級',()=>edit(),root).className='primary';el('p','班級管理：啟用或停用皆可刪除。未使用的班級永久刪除；已有關聯的班級移入已刪除區並停止新報名，保留歷史資料。',root);for(const c of classes.filter(x=>!x.v711_archived_at)){const b=el('section','',root);v710Row(cards,b,{title:c.name,states:[c.active?'啟用':'停用',c.category]});el('h3',c.name,b);el('p',`${c.active?'啟用':'停用'}｜${c.category}｜${c.level}｜${c.private_ratio?'1對'+c.private_ratio+'｜'+(c.billing_mode==='person'?'每人收費':'整班收費'):c.sessions+'堂／期'}｜${c.venue||'待設定'}`,b);const actions=el('div','',b);actions.className='yuse-class-actions';button('編輯',()=>edit(c),actions);button(c.active?'停用':'啟用',async()=>{check(await db.from('v631_classes').update({active:!c.active}).eq('id',c.id));await load()},actions);addClassDeleteButton(c,actions)}v710List(root,cards);const archived=classes.filter(x=>x.v711_archived_at);if(archived.length){const group=el('details','',root);el('summary','已刪除班級（'+archived.length+'）',group);for(const c of archived){const card=el('section','',group);el('h3',c.name,card);el('p','已移除｜歷史紀錄保留',card);button('還原班級',async()=>{if(!confirm('還原班級「'+c.name+'」？還原後預設停用，不會自動開放報名。'))return;check(await db.rpc('v711_restore_class',{p_class:c.id}));await load()},card)}}}
 function addClassDeleteButton(c,parent){
  const del=el('button','刪除班級',parent);del.type='button';del.className='danger yuse-delete-class';del.setAttribute('aria-label','刪除班級：'+c.name);del.dataset.classDelete=c.id;
  const feedback=el('p','',parent);feedback.hidden=true;feedback.className='yuse-class-feedback';feedback.setAttribute('role','status');
  del.onclick=async()=>{
   feedback.hidden=true;feedback.textContent='';
-  const linked=records.some(r=>r.kind==='courses'&&(r.data?.class_id===c.id||String(r.data?.name??'').trim()===String(c.name??'').trim()));
-  if(linked){const message='此班級已有課程日期，不能永久刪除。可使用停用保留歷史資料。';feedback.textContent=message;feedback.hidden=false;status.textContent=message;return;}
-  if(!confirm('確定永久刪除班級「'+c.name+'」？僅未被使用的班級可刪除，其他資料不會連帶刪除。'))return;
+  if(!confirm('確定刪除班級「'+c.name+'」？若未使用將永久刪除；已有排課或歷史關聯則移入已刪除班級，關閉新報名。既有訂單、課程與出勤均保留。'))return;
   del.disabled=true;
   try{
-   check(await db.rpc('v6361_delete_class',{p_class:c.id}));
+   const result=check(await db.rpc('v711_remove_class',{p_class:c.id}));
    await load();
-   status.textContent='班級已刪除';
+   status.textContent=result.mode==='archived'?'已移入已刪除班級，停止新報名（歷史資料保留）':'班級已永久刪除';
   }catch(e){
    const message=e.message||String(e);
    feedback.hidden=false;feedback.textContent=message;status.textContent=message;
